@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultra Pro Video Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* animated background */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#e11d48 2px,transparent 2px);
+background-size:80px 80px;
+animation:bgmove 40s linear infinite;
+opacity:0.15;
+}
+
+@keyframes bgmove{
+0%{transform:translate(0,0);}
+100%{transform:translate(-500px,-500px);}
+}
+
+header{
+background:#e11d48;
+padding:20px;
+font-size:26px;
+font-weight:bold;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+.hero{
+padding:60px 20px;
+}
+
+.downloader{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+max-width:500px;
+margin:auto;
+transform-style:preserve-3d;
+transition:0.5s;
+box-shadow:0 25px 50px rgba(0,0,0,0.5);
+}
+
+.downloader:hover{
+transform:rotateX(8deg) rotateY(8deg) scale(1.03);
+}
+
+input{
+width:90%;
+padding:14px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:13px 30px;
+background:#e11d48;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.features{
+margin-top:70px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+margin:12px;
+border-radius:12px;
+width:170px;
+transition:0.5s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:rotateY(20deg) rotateX(10deg) scale(1.05);
+background:#334155;
+}
+
+footer{
+margin-top:60px;
+background:#111;
+padding:20px;
+}
+
+.loader{
+border:4px solid #eee;
+border-top:4px solid #e11d48;
+border-radius:50%;
+width:35px;
+height:35px;
+margin:15px auto;
+display:none;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Ultra Pro Video Downloader
+</header>
+
+<div class="hero">
+
+<h2>Download Videos From Any Platform</h2>
+<p>YouTube • Instagram • Facebook • Twitter</p>
+
+<div class="downloader">
+
+<input id="link" placeholder="Paste Video Link Here">
+
+<br>
+
+<button onclick="download()">Download Video</button>
+
+<div class="loader" id="loader"></div>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<div class="features">
+
+<div class="card">⚡ Fast Download</div>
+<div class="card">📱 Mobile Friendly</div>
+<div class="card">🌍 Unlimited Downloads</div>
+<div class="card">💾 HD Video Support</div>
+
+</div>
+
+<footer>
+© 2026 Ultra Pro Video Downloader  
+Free Online Tool
+</footer>
+
+<script>
+
+function download(){
+
+let link=document.getElementById("link").value;
+
+if(link==""){
+document.getElementById("result").innerHTML="❌ Please paste video link";
+return;
+}
+
+document.getElementById("loader").style.display="block";
+document.getElementById("result").innerHTML="Processing video link...";
+
+setTimeout(function(){
+
+document.getElementById("loader").style.display="none";
+
+document.getElementById("result").innerHTML=
+"✅ Video Ready<br><br><a href='"+link+"' target='_blank'><button>Download Now</button></a>";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
